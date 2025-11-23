@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Oregano:ital@0;1&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Oregano", Arial, Helvetica, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --col1: #181C14;
+    --col2: #3C3D37;
+    --col3: #697565;
+    --col4: #ECDFCC;
+}
+
+h1 {
+    font-size: 4rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    font-size: 12pt;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#menu {
+    width: 50%;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+#menu a:not(#comprar) {
+    border-bottom: solid 2px var(--col4);
+    border-top: solid 2px var(--col4);
+    color: var(--col4);
+}
+
+#menu a {
+    text-decoration: none;
+    font-size: 16pt;
+    border-radius: 10px;
+    padding: 5px 12px;
+    transition: .2s ease;
+}
+
+#menu a:not(#comprar):hover {
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: var(--col4);
+    cursor: pointer;
+}
+
+#comprar, .descricao a {
+    background: var(--col4);
+    color: var(--col1);
+    border-top: solid 2px var(--col1);
+    border-bottom: solid 2px var(--col1);
+}
+
+#comprar:hover {
+    background: rgb(189, 177, 161);
+}
+
+.logo {
+    text-decoration: none;
+    height: 100%;
+    color: var(--col4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.logo h2{
+    background: linear-gradient(to bottom, var(--col4), var(--col2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: bolder;
+}
+
+.logo img {
+    height: 140%;
+    margin-right: 10px;
+    width: auto;
+}
+
+main {
+    width: 100%;
+    padding: 15vh 15vw;
+    background: linear-gradient(to bottom, var(--col1), #0a0b0c);
+}
+
+#nos {
+    background: url("/img/pattern.png");
+    background-attachment: fixed;
+    border-left: solid 3px var(--col4);
+    border-right: solid 3px var(--col4);
+    border-bottom: solid 3px var(--col4);
+}
+
+.textoSobre {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--col4);
+    text-align: center;
+    background: linear-gradient(to top, var(--col1), transparent);
+}
+
+.textoSobre h1 {
+    background: linear-gradient(to bottom, var(--col4), var(--col2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: bolder;
+}
+
+.container {
+    overflow: hidden;
+    justify-content: center;
+    background: var(--col2);
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    box-shadow: 5px 7px 20px rgb(0, 0, 0, 0.5);
+    border-radius: 0 0 10vw 10vw;
+}
+
+header {
+    display: flex;
+    align-items: space-between;
+    position: fixed;
+    border-radius: 0 0 20px 20px;
+    top: 0;
+    left: 0;
+    justify-content: space-between;
+    width: 100%;
+    height: 15vh;
+    padding: 15px;
+    background: var(--col2);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform .3s ease;
+    z-index: 10;
+    overflow: hidden;
+}
+
+header.hide {
+    transform: translateY(-100%);
+}
+
+#catalogo {
+    color: var(--col4);
+    padding: 7vh 10px;
+    flex-direction: column;
+    background: linear-gradient(to right bottom, green, black) 0 0, 100% 100%;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 12px auto;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.slider {
+    display: flex;
+    transition: transform .4s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 55vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    padding: 10px;
+}
+
+.perfume-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    width: 80%;
+    height: 100%;
+    padding: 13px;
+    border-radius: 1.4vw;
+}
+
+.perfume-card img {
+    object-fit: cover;
+    max-width: 50%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.perfume-card .descricao {
+    position: relative;
+    margin-left: 10px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--col4);
+}
+
+.descricao a {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    text-decoration: none;
+    color: var(--col1);
+    font-size: 16pt;
+    border-radius: 10px;
+    padding: 5px 12px;
+}
+
+.arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    height: 20%;
+    border-radius: 999px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--col3);
+    opacity: 0.9;
+    color: white;
+    font-size: 3.3em;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 5;
+    transition: .2s;
+}
+
+.arrow.left {
+    left: 10px;
+}
+
+.arrow.right {
+    right: 10px;
+}
+
+.arrow:hover {
+    background: var(--col3);
+    opacity: 0.75;
+}
+
+input[type="text"] {
+    text-transform: uppercase;
+    width: 100%;
+}
+
+footer {
+    background: var(--col2);
+    width: 100%;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 15vh 10vw;
+    }
+
+    #menu {
+        position: fixed;
+        right: -240px;
+        top: 0;
+        height: 100vh;
+        width: 240px;
+        background: #111;
+        padding-top: 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: right .3s ease;
+        z-index: 1;
+    }
+
+    #menu.open {
+        right: 0;
+    }
+
+    #menu a {
+        margin: 0;
+        padding: 10px 20px;
+    }
+
+    .textoSobre {
+        padding: 0 3vw;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .hamburger.active {
+        z-index: 2;
+    }
+
+    .slider {
+        height: 100%;
+    }
+
+    .slide .perfume-card {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .slide .perfume-card img {
+        height: 50%;
+        min-width: 100% !important;
+    }
+
+    .arrow {
+        aspect-ratio: 1/1;
+        width: 40px;
+    }
+
+    .perfume-card .descricao {
+        margin-top: 10px;
+        justify-content: flex-start;
+    }
+}
+
+@media (min-width: 1280px) {
+    p {
+        font-size: 14pt;
+    }
+}
